@@ -19,60 +19,60 @@ python -m ingest.load
 [2107] {'rows': 18126706, 'inverters': 24, 'first_ts': datetime.datetime(2017, 11, 1, 0, 0), 'last_ts': datetime.datetime(2025, 12, 31, 17, 15), 'p50_kw': 0.0, 'p99_kw': 29.963} {'rows': 643777, 'first_ts': datetime.datetime(2017, 11, 1, 7, 10), 'last_ts': datetime.datetime(2025, 12, 31, 15, 45), 'p99_wm2': 1026.5}
 [9068] {'rows': 6100744, 'inverters': 8, 'first_ts': datetime.datetime(2017, 8, 23, 18, 15), 'last_ts': datetime.datetime(2025, 4, 30, 14, 20), 'p50_kw': 0.0, 'p99_kw': 472.5} {'rows': 792667, 'first_ts': datetime.datetime(2017, 8, 23, 17, 45), 'last_ts': datetime.datetime(2025, 4, 30, 14, 15), 'p99_wm2': 1013.2}
 dbt --no-use-colors seed --project-dir dbt --profiles-dir dbt
-22:38:31  Running with dbt=1.10.23
-22:38:31  This version of dbt is deprecated and no longer receives regular patches, including for known bugs. We recommend upgrading to a newer supported version of dbt: https://docs.getdbt.com/docs/dbt-versions
-22:38:31  Registered adapter: duckdb=1.10.1
-22:38:31  Unable to do partial parsing because saved manifest not found. Starting full parse.
-22:38:33  Found 12 models, 46 data tests, 1 seed, 3 sources, 489 macros
-22:38:33  
-22:38:33  Concurrency: 4 threads (target='local')
-22:38:33  
-22:38:33  1 of 1 START seed file main.contract_terms ..................................... [RUN]
-22:38:33  1 of 1 OK loaded seed file main.contract_terms ................................. [INSERT 3 in 0.05s]
-22:38:33  
-22:38:33  Finished running 1 seed in 0 hours 0 minutes and 0.16 seconds (0.16s).
-22:38:33  
-22:38:33  Completed successfully
-22:38:33  
-22:38:33  Done. PASS=1 WARN=0 ERROR=0 SKIP=0 NO-OP=0 TOTAL=1
+22:54:31  Running with dbt=1.10.23
+22:54:31  This version of dbt is deprecated and no longer receives regular patches, including for known bugs. We recommend upgrading to a newer supported version of dbt: https://docs.getdbt.com/docs/dbt-versions
+22:54:32  Registered adapter: duckdb=1.10.1
+22:54:32  Unable to do partial parsing because saved manifest not found. Starting full parse.
+22:54:33  Found 12 models, 46 data tests, 1 seed, 3 sources, 491 macros
+22:54:33  
+22:54:33  Concurrency: 4 threads (target='local')
+22:54:33  
+22:54:33  1 of 1 START seed file main.contract_terms ..................................... [RUN]
+22:54:34  1 of 1 OK loaded seed file main.contract_terms ................................. [INSERT 3 in 0.06s]
+22:54:34  
+22:54:34  Finished running 1 seed in 0 hours 0 minutes and 0.19 seconds (0.19s).
+22:54:34  
+22:54:34  Completed successfully
+22:54:34  
+22:54:34  Done. PASS=1 WARN=0 ERROR=0 SKIP=0 NO-OP=0 TOTAL=1
 dbt --no-use-colors run --project-dir dbt --profiles-dir dbt
-22:38:34  Running with dbt=1.10.23
-22:38:34  This version of dbt is deprecated and no longer receives regular patches, including for known bugs. We recommend upgrading to a newer supported version of dbt: https://docs.getdbt.com/docs/dbt-versions
-22:38:34  Registered adapter: duckdb=1.10.1
-22:38:35  Found 12 models, 46 data tests, 1 seed, 3 sources, 489 macros
-22:38:35  
-22:38:35  Concurrency: 4 threads (target='local')
-22:38:35  
-22:38:35  1 of 12 START sql view model main.stg_inverter_power ........................... [RUN]
-22:38:35  2 of 12 START sql view model main.stg_site_irradiance .......................... [RUN]
-22:38:35  3 of 12 START sql view model main.stg_site_meter ............................... [RUN]
-22:38:35  2 of 12 OK created sql view model main.stg_site_irradiance ..................... [OK in 0.16s]
-22:38:35  1 of 12 OK created sql view model main.stg_inverter_power ...................... [OK in 0.17s]
-22:38:35  3 of 12 OK created sql view model main.stg_site_meter .......................... [OK in 0.16s]
-22:38:35  4 of 12 START sql table model main.int_inverter_capacity ....................... [RUN]
-22:38:35  4 of 12 OK created sql table model main.int_inverter_capacity .................. [OK in 0.41s]
-22:38:35  5 of 12 START sql table model main.dim_assets .................................. [RUN]
-22:38:35  6 of 12 START sql table model main.int_site_intervals .......................... [RUN]
-22:38:35  5 of 12 OK created sql table model main.dim_assets ............................. [OK in 0.03s]
-22:38:37  6 of 12 OK created sql table model main.int_site_intervals ..................... [OK in 2.03s]
-22:38:37  7 of 12 START sql table model main.int_inverter_intervals ...................... [RUN]
-22:38:40  7 of 12 OK created sql table model main.int_inverter_intervals ................. [OK in 2.18s]
-22:38:40  8 of 12 START sql table model main.fct_inverter_monthly ........................ [RUN]
-22:38:40  9 of 12 START sql table model main.int_outage_events ........................... [RUN]
-22:38:40  8 of 12 OK created sql table model main.fct_inverter_monthly ................... [OK in 0.25s]
-22:38:41  9 of 12 OK created sql table model main.int_outage_events ...................... [OK in 1.77s]
-22:38:41  10 of 12 START sql table model main.int_outage_incidents ....................... [RUN]
-22:38:41  10 of 12 OK created sql table model main.int_outage_incidents .................. [OK in 0.06s]
-22:38:41  11 of 12 START sql table model main.fct_service_tickets ........................ [RUN]
-22:38:41  12 of 12 START sql table model main.fct_site_monthly_compliance ................ [RUN]
-22:38:41  11 of 12 OK created sql table model main.fct_service_tickets ................... [OK in 0.05s]
-22:38:41  12 of 12 OK created sql table model main.fct_site_monthly_compliance ........... [OK in 0.05s]
-22:38:41  
-22:38:41  Finished running 9 table models, 3 view models in 0 hours 0 minutes and 6.79 seconds (6.79s).
-22:38:41  
-22:38:41  Completed successfully
-22:38:41  
-22:38:41  Done. PASS=12 WARN=0 ERROR=0 SKIP=0 NO-OP=0 TOTAL=12
+22:54:35  Running with dbt=1.10.23
+22:54:35  This version of dbt is deprecated and no longer receives regular patches, including for known bugs. We recommend upgrading to a newer supported version of dbt: https://docs.getdbt.com/docs/dbt-versions
+22:54:36  Registered adapter: duckdb=1.10.1
+22:54:36  Found 12 models, 46 data tests, 1 seed, 3 sources, 491 macros
+22:54:36  
+22:54:36  Concurrency: 4 threads (target='local')
+22:54:36  
+22:54:36  1 of 12 START sql view model main.stg_inverter_power ........................... [RUN]
+22:54:36  2 of 12 START sql view model main.stg_site_irradiance .......................... [RUN]
+22:54:36  3 of 12 START sql view model main.stg_site_meter ............................... [RUN]
+22:54:36  1 of 12 OK created sql view model main.stg_inverter_power ...................... [OK in 0.16s]
+22:54:36  2 of 12 OK created sql view model main.stg_site_irradiance ..................... [OK in 0.16s]
+22:54:36  3 of 12 OK created sql view model main.stg_site_meter .......................... [OK in 0.16s]
+22:54:36  4 of 12 START sql table model main.int_inverter_capacity ....................... [RUN]
+22:54:37  4 of 12 OK created sql table model main.int_inverter_capacity .................. [OK in 0.44s]
+22:54:37  5 of 12 START sql table model main.dim_assets .................................. [RUN]
+22:54:37  6 of 12 START sql table model main.int_site_intervals .......................... [RUN]
+22:54:37  5 of 12 OK created sql table model main.dim_assets ............................. [OK in 0.05s]
+22:54:39  6 of 12 OK created sql table model main.int_site_intervals ..................... [OK in 2.40s]
+22:54:39  7 of 12 START sql table model main.int_inverter_intervals ...................... [RUN]
+22:54:43  7 of 12 OK created sql table model main.int_inverter_intervals ................. [OK in 3.61s]
+22:54:43  8 of 12 START sql table model main.fct_inverter_monthly ........................ [RUN]
+22:54:43  9 of 12 START sql table model main.int_outage_events ........................... [RUN]
+22:54:43  8 of 12 OK created sql table model main.fct_inverter_monthly ................... [OK in 0.50s]
+22:54:45  9 of 12 OK created sql table model main.int_outage_events ...................... [OK in 1.77s]
+22:54:45  10 of 12 START sql table model main.int_outage_incidents ....................... [RUN]
+22:54:45  10 of 12 OK created sql table model main.int_outage_incidents .................. [OK in 0.05s]
+22:54:45  11 of 12 START sql table model main.fct_service_tickets ........................ [RUN]
+22:54:45  12 of 12 START sql table model main.fct_site_monthly_compliance ................ [RUN]
+22:54:45  11 of 12 OK created sql table model main.fct_service_tickets ................... [OK in 0.05s]
+22:54:45  12 of 12 OK created sql table model main.fct_site_monthly_compliance ........... [OK in 0.06s]
+22:54:45  
+22:54:45  Finished running 9 table models, 3 view models in 0 hours 0 minutes and 8.63 seconds (8.63s).
+22:54:45  
+22:54:45  Completed successfully
+22:54:45  
+22:54:45  Done. PASS=12 WARN=0 ERROR=0 SKIP=0 NO-OP=0 TOTAL=12
 python -m analysis.export
 dim_assets: 32 rows -> reports/marts/dim_assets.csv
 fct_site_monthly_compliance: 188 rows -> reports/marts/fct_site_monthly_compliance.csv
@@ -108,111 +108,111 @@ python -m analysis.readout
 }
 dbt --no-use-colors test --project-dir dbt --profiles-dir dbt; status=$?; \
   python -m analysis.test_report; exit $status
-22:38:43  Running with dbt=1.10.23
-22:38:43  This version of dbt is deprecated and no longer receives regular patches, including for known bugs. We recommend upgrading to a newer supported version of dbt: https://docs.getdbt.com/docs/dbt-versions
-22:38:44  Registered adapter: duckdb=1.10.1
-22:38:44  Found 12 models, 46 data tests, 1 seed, 3 sources, 489 macros
-22:38:44  
-22:38:44  Concurrency: 4 threads (target='local')
-22:38:44  
-22:38:44  1 of 46 START test accepted_values_fct_service_tickets_priority__High__Medium__Low  [RUN]
-22:38:44  2 of 46 START test accepted_values_fct_service_tickets_ticket_type__outage__underperformance  [RUN]
-22:38:44  3 of 46 START test accepted_values_fct_site_monthly_compliance_compliance_status__compliant__breach__insufficient_data  [RUN]
-22:38:44  4 of 46 START test accepted_values_int_inverter_intervals_status__available__down__no_data  [RUN]
-22:38:44  1 of 46 PASS accepted_values_fct_service_tickets_priority__High__Medium__Low ... [PASS in 0.12s]
-22:38:44  2 of 46 PASS accepted_values_fct_service_tickets_ticket_type__outage__underperformance  [PASS in 0.12s]
-22:38:44  3 of 46 PASS accepted_values_fct_site_monthly_compliance_compliance_status__compliant__breach__insufficient_data  [PASS in 0.11s]
-22:38:44  5 of 46 START test accepted_values_int_outage_incidents_scope__inverter__site .. [RUN]
-22:38:44  6 of 46 START test accepted_values_int_site_intervals_window_type__irradiance__peer  [RUN]
-22:38:44  7 of 46 START test assert_energy_reconciles .................................... [RUN]
-22:38:44  4 of 46 PASS accepted_values_int_inverter_intervals_status__available__down__no_data  [PASS in 0.13s]
-22:38:44  8 of 46 START test assert_events_do_not_overlap ................................ [RUN]
-22:38:44  5 of 46 PASS accepted_values_int_outage_incidents_scope__inverter__site ........ [PASS in 0.05s]
-22:38:44  9 of 46 START test assert_tickets_reference_known_events ....................... [RUN]
-22:38:44  6 of 46 PASS accepted_values_int_site_intervals_window_type__irradiance__peer .. [PASS in 0.05s]
-22:38:44  10 of 46 START test between_contract_terms_min_energy_availability__1__0 ....... [RUN]
-22:38:44  7 of 46 PASS assert_energy_reconciles .......................................... [PASS in 0.05s]
-22:38:44  11 of 46 START test between_contract_terms_min_time_availability__1__0 ......... [RUN]
-22:38:44  10 of 46 PASS between_contract_terms_min_energy_availability__1__0 ............. [PASS in 0.03s]
-22:38:44  11 of 46 PASS between_contract_terms_min_time_availability__1__0 ............... [PASS in 0.02s]
-22:38:44  12 of 46 START test between_fct_inverter_monthly_data_availability__1__0 ....... [RUN]
-22:38:44  13 of 46 START test between_fct_inverter_monthly_performance_index__2__0 ....... [RUN]
-22:38:44  9 of 46 PASS assert_tickets_reference_known_events ............................. [PASS in 0.05s]
-22:38:44  14 of 46 START test between_fct_inverter_monthly_time_availability__1__0 ....... [RUN]
-22:38:44  13 of 46 PASS between_fct_inverter_monthly_performance_index__2__0 ............. [PASS in 0.04s]
-22:38:44  12 of 46 PASS between_fct_inverter_monthly_data_availability__1__0 ............. [PASS in 0.04s]
-22:38:44  15 of 46 START test between_fct_site_monthly_compliance_energy_availability__1__0  [RUN]
-22:38:44  16 of 46 START test between_fct_site_monthly_compliance_shortfall_kwh__100000000__0  [RUN]
-22:38:44  14 of 46 PASS between_fct_inverter_monthly_time_availability__1__0 ............. [PASS in 0.03s]
-22:38:44  17 of 46 START test between_int_inverter_capacity_capacity_kw__100000__0 ....... [RUN]
-22:38:44  16 of 46 PASS between_fct_site_monthly_compliance_shortfall_kwh__100000000__0 .. [PASS in 0.03s]
-22:38:44  18 of 46 START test between_int_outage_events_duration_hours__100000__0 ........ [RUN]
-22:38:44  15 of 46 PASS between_fct_site_monthly_compliance_energy_availability__1__0 .... [PASS in 0.04s]
-22:38:44  17 of 46 PASS between_int_inverter_capacity_capacity_kw__100000__0 ............. [PASS in 0.03s]
-22:38:44  19 of 46 START test between_int_outage_events_lost_kwh__100000000__0 ........... [RUN]
-22:38:44  20 of 46 START test between_stg_inverter_power_ac_kw__100000__0 ................ [RUN]
-22:38:44  18 of 46 PASS between_int_outage_events_duration_hours__100000__0 .............. [PASS in 0.04s]
-22:38:44  21 of 46 START test not_null_contract_terms_site_id ............................ [RUN]
-22:38:44  19 of 46 PASS between_int_outage_events_lost_kwh__100000000__0 ................. [PASS in 0.04s]
-22:38:44  22 of 46 START test not_null_dim_assets_asset_id ............................... [RUN]
-22:38:44  20 of 46 PASS between_stg_inverter_power_ac_kw__100000__0 ...................... [PASS in 0.04s]
-22:38:44  23 of 46 START test not_null_fct_inverter_monthly_asset_id ..................... [RUN]
-22:38:44  21 of 46 PASS not_null_contract_terms_site_id .................................. [PASS in 0.04s]
-22:38:44  22 of 46 PASS not_null_dim_assets_asset_id ..................................... [PASS in 0.03s]
-22:38:44  23 of 46 PASS not_null_fct_inverter_monthly_asset_id ........................... [PASS in 0.02s]
-22:38:44  24 of 46 START test not_null_fct_service_tickets_ticket_id ..................... [RUN]
-22:38:44  25 of 46 START test not_null_fct_site_monthly_compliance_compliance_status ..... [RUN]
-22:38:44  26 of 46 START test not_null_int_inverter_capacity_asset_id .................... [RUN]
-22:38:44  24 of 46 PASS not_null_fct_service_tickets_ticket_id ........................... [PASS in 0.04s]
-22:38:44  26 of 46 PASS not_null_int_inverter_capacity_asset_id .......................... [PASS in 0.03s]
-22:38:44  25 of 46 PASS not_null_fct_site_monthly_compliance_compliance_status ........... [PASS in 0.04s]
-22:38:44  27 of 46 START test not_null_int_inverter_capacity_capacity_kw ................. [RUN]
-22:38:44  28 of 46 START test not_null_int_inverter_intervals_expected_kwh ............... [RUN]
-22:38:44  29 of 46 START test not_null_int_inverter_intervals_status ..................... [RUN]
-22:38:44  29 of 46 PASS not_null_int_inverter_intervals_status ........................... [PASS in 0.03s]
-22:38:44  27 of 46 PASS not_null_int_inverter_capacity_capacity_kw ....................... [PASS in 0.04s]
-22:38:44  30 of 46 START test not_null_int_outage_events_duration_hours .................. [RUN]
-22:38:44  28 of 46 PASS not_null_int_inverter_intervals_expected_kwh ..................... [PASS in 0.04s]
-22:38:44  31 of 46 START test not_null_int_outage_events_event_id ........................ [RUN]
-22:38:44  32 of 46 START test not_null_int_outage_incidents_incident_id .................. [RUN]
-22:38:45  30 of 46 PASS not_null_int_outage_events_duration_hours ........................ [PASS in 0.04s]
-22:38:45  33 of 46 START test not_null_int_site_intervals_reporting_inverters ............ [RUN]
-22:38:45  31 of 46 PASS not_null_int_outage_events_event_id .............................. [PASS in 0.04s]
-22:38:45  32 of 46 PASS not_null_int_outage_incidents_incident_id ........................ [PASS in 0.03s]
-22:38:45  34 of 46 START test not_null_stg_inverter_power_asset_id ....................... [RUN]
-22:38:45  35 of 46 START test relationships_fct_inverter_monthly_asset_id__asset_id__ref_dim_assets_  [RUN]
-22:38:45  33 of 46 PASS not_null_int_site_intervals_reporting_inverters .................. [PASS in 0.05s]
-22:38:45  36 of 46 START test relationships_fct_service_tickets_asset_id__asset_id__ref_dim_assets_  [RUN]
-22:38:45  35 of 46 PASS relationships_fct_inverter_monthly_asset_id__asset_id__ref_dim_assets_  [PASS in 0.05s]
-22:38:45  37 of 46 START test unique_combination_of_columns_fct_inverter_monthly_asset_id__month  [RUN]
-22:38:45  36 of 46 PASS relationships_fct_service_tickets_asset_id__asset_id__ref_dim_assets_  [PASS in 0.04s]
-22:38:45  38 of 46 START test unique_combination_of_columns_fct_site_monthly_compliance_site_id__month  [RUN]
-22:38:45  37 of 46 PASS unique_combination_of_columns_fct_inverter_monthly_asset_id__month  [PASS in 0.04s]
-22:38:45  39 of 46 START test unique_combination_of_columns_int_site_intervals_site_id__ts  [RUN]
-22:38:45  38 of 46 PASS unique_combination_of_columns_fct_site_monthly_compliance_site_id__month  [PASS in 0.03s]
-22:38:45  40 of 46 START test unique_combination_of_columns_stg_inverter_power_asset_id__ts  [RUN]
-22:38:45  8 of 46 PASS assert_events_do_not_overlap ...................................... [PASS in 0.51s]
-22:38:45  41 of 46 START test unique_contract_terms_site_id .............................. [RUN]
-22:38:45  41 of 46 PASS unique_contract_terms_site_id .................................... [PASS in 0.04s]
-22:38:45  42 of 46 START test unique_dim_assets_asset_id ................................. [RUN]
-22:38:45  42 of 46 PASS unique_dim_assets_asset_id ....................................... [PASS in 0.03s]
-22:38:45  43 of 46 START test unique_fct_service_tickets_ticket_id ....................... [RUN]
-22:38:45  34 of 46 PASS not_null_stg_inverter_power_asset_id ............................. [PASS in 0.26s]
-22:38:45  44 of 46 START test unique_int_inverter_capacity_asset_id ...................... [RUN]
-22:38:45  43 of 46 PASS unique_fct_service_tickets_ticket_id ............................. [PASS in 0.04s]
-22:38:45  45 of 46 START test unique_int_outage_events_event_id .......................... [RUN]
-22:38:45  39 of 46 PASS unique_combination_of_columns_int_site_intervals_site_id__ts ..... [PASS in 0.22s]
-22:38:45  44 of 46 PASS unique_int_inverter_capacity_asset_id ............................ [PASS in 0.06s]
-22:38:45  46 of 46 START test unique_int_outage_incidents_incident_id .................... [RUN]
-22:38:45  46 of 46 PASS unique_int_outage_incidents_incident_id .......................... [PASS in 0.05s]
-22:38:45  45 of 46 PASS unique_int_outage_events_event_id ................................ [PASS in 0.10s]
-22:38:46  40 of 46 PASS unique_combination_of_columns_stg_inverter_power_asset_id__ts .... [PASS in 1.17s]
-22:38:46  
-22:38:46  Finished running 46 data tests in 0 hours 0 minutes and 1.91 seconds (1.91s).
-22:38:46  
-22:38:46  Completed successfully
-22:38:46  
-22:38:46  Done. PASS=46 WARN=0 ERROR=0 SKIP=0 NO-OP=0 TOTAL=46
+22:54:47  Running with dbt=1.10.23
+22:54:47  This version of dbt is deprecated and no longer receives regular patches, including for known bugs. We recommend upgrading to a newer supported version of dbt: https://docs.getdbt.com/docs/dbt-versions
+22:54:48  Registered adapter: duckdb=1.10.1
+22:54:48  Found 12 models, 46 data tests, 1 seed, 3 sources, 491 macros
+22:54:48  
+22:54:48  Concurrency: 4 threads (target='local')
+22:54:48  
+22:54:48  1 of 46 START test accepted_values_fct_service_tickets_priority__High__Medium__Low  [RUN]
+22:54:48  2 of 46 START test accepted_values_fct_service_tickets_ticket_type__outage__underperformance  [RUN]
+22:54:48  3 of 46 START test accepted_values_fct_site_monthly_compliance_compliance_status__compliant__breach__insufficient_data  [RUN]
+22:54:48  4 of 46 START test accepted_values_int_inverter_intervals_status__available__down__no_data  [RUN]
+22:54:48  2 of 46 PASS accepted_values_fct_service_tickets_ticket_type__outage__underperformance  [PASS in 0.13s]
+22:54:48  3 of 46 PASS accepted_values_fct_site_monthly_compliance_compliance_status__compliant__breach__insufficient_data  [PASS in 0.13s]
+22:54:48  5 of 46 START test accepted_values_int_outage_incidents_scope__inverter__site .. [RUN]
+22:54:48  6 of 46 START test accepted_values_int_site_intervals_window_type__irradiance__peer  [RUN]
+22:54:48  1 of 46 PASS accepted_values_fct_service_tickets_priority__High__Medium__Low ... [PASS in 0.15s]
+22:54:48  4 of 46 PASS accepted_values_int_inverter_intervals_status__available__down__no_data  [PASS in 0.16s]
+22:54:48  7 of 46 START test assert_energy_reconciles .................................... [RUN]
+22:54:48  8 of 46 START test assert_events_do_not_overlap ................................ [RUN]
+22:54:48  5 of 46 PASS accepted_values_int_outage_incidents_scope__inverter__site ........ [PASS in 0.05s]
+22:54:48  6 of 46 PASS accepted_values_int_site_intervals_window_type__irradiance__peer .. [PASS in 0.05s]
+22:54:48  9 of 46 START test assert_tickets_reference_known_events ....................... [RUN]
+22:54:48  10 of 46 START test between_contract_terms_min_energy_availability__1__0 ....... [RUN]
+22:54:48  7 of 46 PASS assert_energy_reconciles .......................................... [PASS in 0.05s]
+22:54:48  11 of 46 START test between_contract_terms_min_time_availability__1__0 ......... [RUN]
+22:54:48  10 of 46 PASS between_contract_terms_min_energy_availability__1__0 ............. [PASS in 0.04s]
+22:54:48  12 of 46 START test between_fct_inverter_monthly_data_availability__1__0 ....... [RUN]
+22:54:48  11 of 46 PASS between_contract_terms_min_time_availability__1__0 ............... [PASS in 0.03s]
+22:54:48  13 of 46 START test between_fct_inverter_monthly_performance_index__2__0 ....... [RUN]
+22:54:48  9 of 46 PASS assert_tickets_reference_known_events ............................. [PASS in 0.06s]
+22:54:48  14 of 46 START test between_fct_inverter_monthly_time_availability__1__0 ....... [RUN]
+22:54:48  12 of 46 PASS between_fct_inverter_monthly_data_availability__1__0 ............. [PASS in 0.04s]
+22:54:48  15 of 46 START test between_fct_site_monthly_compliance_energy_availability__1__0  [RUN]
+22:54:48  14 of 46 PASS between_fct_inverter_monthly_time_availability__1__0 ............. [PASS in 0.03s]
+22:54:48  13 of 46 PASS between_fct_inverter_monthly_performance_index__2__0 ............. [PASS in 0.05s]
+22:54:48  16 of 46 START test between_fct_site_monthly_compliance_shortfall_kwh__100000000__0  [RUN]
+22:54:48  17 of 46 START test between_int_inverter_capacity_capacity_kw__100000__0 ....... [RUN]
+22:54:48  15 of 46 PASS between_fct_site_monthly_compliance_energy_availability__1__0 .... [PASS in 0.04s]
+22:54:48  18 of 46 START test between_int_outage_events_duration_hours__100000__0 ........ [RUN]
+22:54:48  16 of 46 PASS between_fct_site_monthly_compliance_shortfall_kwh__100000000__0 .. [PASS in 0.04s]
+22:54:48  19 of 46 START test between_int_outage_events_lost_kwh__100000000__0 ........... [RUN]
+22:54:48  17 of 46 PASS between_int_inverter_capacity_capacity_kw__100000__0 ............. [PASS in 0.05s]
+22:54:48  20 of 46 START test between_stg_inverter_power_ac_kw__100000__0 ................ [RUN]
+22:54:48  18 of 46 PASS between_int_outage_events_duration_hours__100000__0 .............. [PASS in 0.04s]
+22:54:48  21 of 46 START test not_null_contract_terms_site_id ............................ [RUN]
+22:54:48  20 of 46 PASS between_stg_inverter_power_ac_kw__100000__0 ...................... [PASS in 0.04s]
+22:54:48  19 of 46 PASS between_int_outage_events_lost_kwh__100000000__0 ................. [PASS in 0.05s]
+22:54:48  22 of 46 START test not_null_dim_assets_asset_id ............................... [RUN]
+22:54:48  23 of 46 START test not_null_fct_inverter_monthly_asset_id ..................... [RUN]
+22:54:48  21 of 46 PASS not_null_contract_terms_site_id .................................. [PASS in 0.03s]
+22:54:48  24 of 46 START test not_null_fct_service_tickets_ticket_id ..................... [RUN]
+22:54:48  22 of 46 PASS not_null_dim_assets_asset_id ..................................... [PASS in 0.04s]
+22:54:48  25 of 46 START test not_null_fct_site_monthly_compliance_compliance_status ..... [RUN]
+22:54:48  23 of 46 PASS not_null_fct_inverter_monthly_asset_id ........................... [PASS in 0.04s]
+22:54:48  26 of 46 START test not_null_int_inverter_capacity_asset_id .................... [RUN]
+22:54:48  24 of 46 PASS not_null_fct_service_tickets_ticket_id ........................... [PASS in 0.05s]
+22:54:48  27 of 46 START test not_null_int_inverter_capacity_capacity_kw ................. [RUN]
+22:54:48  25 of 46 PASS not_null_fct_site_monthly_compliance_compliance_status ........... [PASS in 0.04s]
+22:54:48  28 of 46 START test not_null_int_inverter_intervals_expected_kwh ............... [RUN]
+22:54:49  26 of 46 PASS not_null_int_inverter_capacity_asset_id .......................... [PASS in 0.04s]
+22:54:49  29 of 46 START test not_null_int_inverter_intervals_status ..................... [RUN]
+22:54:49  27 of 46 PASS not_null_int_inverter_capacity_capacity_kw ....................... [PASS in 0.04s]
+22:54:49  30 of 46 START test not_null_int_outage_events_duration_hours .................. [RUN]
+22:54:49  28 of 46 PASS not_null_int_inverter_intervals_expected_kwh ..................... [PASS in 0.04s]
+22:54:49  31 of 46 START test not_null_int_outage_events_event_id ........................ [RUN]
+22:54:49  29 of 46 PASS not_null_int_inverter_intervals_status ........................... [PASS in 0.04s]
+22:54:49  32 of 46 START test not_null_int_outage_incidents_incident_id .................. [RUN]
+22:54:49  30 of 46 PASS not_null_int_outage_events_duration_hours ........................ [PASS in 0.04s]
+22:54:49  33 of 46 START test not_null_int_site_intervals_reporting_inverters ............ [RUN]
+22:54:49  31 of 46 PASS not_null_int_outage_events_event_id .............................. [PASS in 0.04s]
+22:54:49  34 of 46 START test not_null_stg_inverter_power_asset_id ....................... [RUN]
+22:54:49  32 of 46 PASS not_null_int_outage_incidents_incident_id ........................ [PASS in 0.05s]
+22:54:49  35 of 46 START test relationships_fct_inverter_monthly_asset_id__asset_id__ref_dim_assets_  [RUN]
+22:54:49  33 of 46 PASS not_null_int_site_intervals_reporting_inverters .................. [PASS in 0.04s]
+22:54:49  36 of 46 START test relationships_fct_service_tickets_asset_id__asset_id__ref_dim_assets_  [RUN]
+22:54:49  35 of 46 PASS relationships_fct_inverter_monthly_asset_id__asset_id__ref_dim_assets_  [PASS in 0.05s]
+22:54:49  37 of 46 START test unique_combination_of_columns_fct_inverter_monthly_asset_id__month  [RUN]
+22:54:49  36 of 46 PASS relationships_fct_service_tickets_asset_id__asset_id__ref_dim_assets_  [PASS in 0.03s]
+22:54:49  38 of 46 START test unique_combination_of_columns_fct_site_monthly_compliance_site_id__month  [RUN]
+22:54:49  37 of 46 PASS unique_combination_of_columns_fct_inverter_monthly_asset_id__month  [PASS in 0.04s]
+22:54:49  39 of 46 START test unique_combination_of_columns_int_site_intervals_site_id__ts  [RUN]
+22:54:49  38 of 46 PASS unique_combination_of_columns_fct_site_monthly_compliance_site_id__month  [PASS in 0.06s]
+22:54:49  40 of 46 START test unique_combination_of_columns_stg_inverter_power_asset_id__ts  [RUN]
+22:54:49  8 of 46 PASS assert_events_do_not_overlap ...................................... [PASS in 0.62s]
+22:54:49  41 of 46 START test unique_contract_terms_site_id .............................. [RUN]
+22:54:49  41 of 46 PASS unique_contract_terms_site_id .................................... [PASS in 0.04s]
+22:54:49  42 of 46 START test unique_dim_assets_asset_id ................................. [RUN]
+22:54:49  34 of 46 PASS not_null_stg_inverter_power_asset_id ............................. [PASS in 0.32s]
+22:54:49  43 of 46 START test unique_fct_service_tickets_ticket_id ....................... [RUN]
+22:54:49  42 of 46 PASS unique_dim_assets_asset_id ....................................... [PASS in 0.08s]
+22:54:49  44 of 46 START test unique_int_inverter_capacity_asset_id ...................... [RUN]
+22:54:49  39 of 46 PASS unique_combination_of_columns_int_site_intervals_site_id__ts ..... [PASS in 0.25s]
+22:54:49  45 of 46 START test unique_int_outage_events_event_id .......................... [RUN]
+22:54:49  43 of 46 PASS unique_fct_service_tickets_ticket_id ............................. [PASS in 0.10s]
+22:54:49  46 of 46 START test unique_int_outage_incidents_incident_id .................... [RUN]
+22:54:49  44 of 46 PASS unique_int_inverter_capacity_asset_id ............................ [PASS in 0.08s]
+22:54:49  45 of 46 PASS unique_int_outage_events_event_id ................................ [PASS in 0.07s]
+22:54:49  46 of 46 PASS unique_int_outage_incidents_incident_id .......................... [PASS in 0.05s]
+22:54:50  40 of 46 PASS unique_combination_of_columns_stg_inverter_power_asset_id__ts .... [PASS in 1.29s]
+22:54:50  
+22:54:50  Finished running 46 data tests in 0 hours 0 minutes and 2.11 seconds (2.11s).
+22:54:50  
+22:54:50  Completed successfully
+22:54:50  
+22:54:50  Done. PASS=46 WARN=0 ERROR=0 SKIP=0 NO-OP=0 TOTAL=46
 # dbt test results
 
 46 tests: 46 pass
